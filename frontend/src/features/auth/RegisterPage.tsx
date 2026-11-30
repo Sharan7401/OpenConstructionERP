@@ -191,60 +191,8 @@ export function RegisterPage() {
         )}
       </div>
 
-      {/* ── Left: benefits (desktop) ── */}
-      <div className="hidden lg:flex lg:w-[460px] xl:w-[500px] shrink-0 relative z-10 flex-col justify-center ps-14 xl:ps-20 pe-8 xl:pe-10 py-6">
-        <div className="mb-4 animate-stagger-in" style={{ animationDelay: '0ms' }}>
-          <h2 className="oe-section-title">
-            {t('login.hero_title', 'Construction cost estimation,')}{' '}
-            <span className="gradient-text">{t('login.hero_highlight', 'reimagined')}</span>
-          </h2>
-          <p className="mt-1.5 text-sm text-content-secondary leading-relaxed">
-            {t('login.hero_desc', 'Professional BOQ, 4D scheduling, 5D cost model, and tendering - all in one open-source platform.')}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 gap-2">
-          {benefits.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={idx}
-                className="rounded-lg border border-border-light/40 bg-surface-elevated/40 backdrop-blur-sm px-2.5 py-2 animate-stagger-in"
-                style={{ animationDelay: `${50 + idx * 40}ms` }}
-              >
-                <div className="flex items-center gap-1.5 mb-0.5">
-                  <div className={`flex h-5 w-5 shrink-0 items-center justify-center rounded ${item.color}`}>
-                    <Icon size={11} />
-                  </div>
-                  <span className="text-2xs font-semibold text-content-primary leading-tight">{item.title}</span>
-                </div>
-                <p className="text-2xs text-content-tertiary leading-snug pl-[26px]">{item.desc}</p>
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="mt-3 flex items-start gap-2 rounded-lg border border-semantic-success/20 bg-semantic-success/5 px-3 py-2 animate-stagger-in" style={{ animationDelay: '320ms' }}>
-          <HardDrive size={14} className="text-semantic-success shrink-0 mt-0.5" />
-          <div>
-            <p className="text-2xs text-content-secondary leading-snug">
-              {t('login.privacy', 'All data is processed and stored locally on your machine. Nothing is sent to external servers. You own your data - always.')}
-            </p>
-            <p className="mt-0.5 text-2xs text-content-quaternary leading-snug">
-              * {t('login.privacy_ai', 'If you use built-in AI tools, some data may be sent to the AI provider you configure (OpenAI, Anthropic, etc.). You control which provider to use and what data to share.')}
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-3 flex items-center gap-3 text-2xs text-content-quaternary animate-stagger-in" style={{ animationDelay: '360ms' }}>
-          <span>ARKiS Construction</span>
-          <span className="opacity-30">&middot;</span>
-          <span>From what you have to what it can become</span>
-        </div>
-      </div>
-
-      {/* ── Right: logo + form ── */}
-      <div className="flex flex-1 items-center justify-center p-4 sm:p-6 relative z-10">
+      {/* ── Centered SaaS Register Column ── */}
+      <div className="flex flex-1 items-center justify-center bg-white dark:bg-[#070912] p-4 sm:p-6 relative z-10">
         <div className="w-full max-w-[400px]">
           {/* Logo */}
           <div className="mb-5 flex flex-col items-center animate-stagger-in" style={{ animationDelay: '0ms' }}>

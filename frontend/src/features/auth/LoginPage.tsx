@@ -413,31 +413,21 @@ export function LoginPage() {
   }
 
   return (
-    <div className="oe-auth relative grid h-screen grid-cols-1 lg:grid-cols-2 bg-surface-secondary overflow-hidden">
-      <AuthBackground />
-      <ClassicAuthAside />
-
-      {/* Local style block - premium glass variant + drifting orb keyframes
-          scoped to the login page. Pattern mirrors LoginPageNext.tsx. */}
+    <div className="oe-auth relative grid h-screen grid-cols-1 place-items-center bg-white dark:bg-[#070912] overflow-y-auto">
       <style>{`
         .login-glass-pro {
-          background:
-            linear-gradient(135deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.62) 100%);
-          backdrop-filter: blur(28px) saturate(180%);
-          -webkit-backdrop-filter: blur(28px) saturate(180%);
-          border: 1px solid rgba(255, 255, 255, 0.85);
+          background: #ffffff;
+          border: 1px solid #e5e7eb;
           box-shadow:
-            0 36px 80px -28px rgba(14, 165, 233, 0.30),
-            0 14px 36px -12px rgba(15, 23, 42, 0.12),
-            0 2px 6px -1px rgba(15, 23, 42, 0.06),
-            inset 0 1px 0 rgba(255, 255, 255, 0.95),
-            inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+            0 20px 50px -20px rgba(17, 17, 17, 0.10),
+            0 4px 14px -4px rgba(224, 52, 0, 0.08);
         }
         .dark .login-glass-pro {
-          background:
-            linear-gradient(135deg, rgba(22, 26, 36, 0.78) 0%, rgba(15, 17, 23, 0.66) 100%);
-          border-color: transparent;
-          box-shadow:
+          background: #111318;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.55);
+        }
+      `}</style>
             0 30px 80px -24px rgba(14, 165, 233, 0.35),
             0 12px 40px -12px rgba(0, 0, 0, 0.55),
             0 2px 6px -2px rgba(0, 0, 0, 0.4);
@@ -470,29 +460,7 @@ export function LoginPage() {
           0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
           50%      { transform: translate3d(20px, 32px, 0) scale(1.05); }
         }
-        .login-orb-a { animation: login-orb-drift-a 12s ease-in-out infinite; }
-        .login-orb-b { animation: login-orb-drift-b 14s ease-in-out infinite; }
-        .login-orb-c { animation: login-orb-drift-c 10s ease-in-out infinite; }
-        @media (prefers-reduced-motion: reduce) {
-          .login-orb-a, .login-orb-b, .login-orb-c { animation: none; }
-        }
-      `}</style>
-
-      {/* ── Ambient mesh blobs (LEFT half only) ─────────────────────────
-          Restrained palette - single faint sky blob behind the marketing
-          column so the headline / stats sit on a near-white field.
-          Dark mode keeps the original richer blob set for depth. */}
-      <div className="absolute inset-y-0 start-0 end-1/2 z-0 pointer-events-none overflow-hidden hidden lg:block">
-        <div className="absolute top-[-12%] left-[-6%] w-[520px] h-[520px] rounded-full bg-semantic-info/10 dark:bg-oe-blue/35 blur-[120px] animate-blob-slow-1 mix-blend-screen" />
-        <div className="absolute bottom-[-18%] right-[2%] w-[400px] h-[400px] rounded-full bg-cyan-200/10 dark:bg-violet-500/35 blur-[110px] animate-blob-slow-4 mix-blend-screen hidden dark:block" />
-      </div>
-
-      {/* Mobile-only ambient blobs (single column layout) */}
-      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden lg:hidden">
-        <div className="absolute top-[-12%] left-[-6%] w-[520px] h-[520px] rounded-full bg-semantic-info/10 dark:bg-oe-blue/35 blur-[110px] animate-blob-slow-1 mix-blend-screen" />
-      </div>
-
-      {/* Theme + Language - top right (enlarged for /login so discoverable). */}
+      {/* Theme + Language - top right */}
       <div className="absolute top-4 right-4 z-30 flex items-center gap-2">
         <ThemeSwitch />
         <div className="relative" ref={langRef}>
@@ -531,219 +499,8 @@ export function LoginPage() {
         </div>
       </div>
 
-      {/* ── Right column on lg+: marketing & benefits.
-          Order swap (lg:order-2) puts the form on the left so it's the
-          first thing the eye lands on - primary action priority. */}
-      <div className="oe-auth-standard-only hidden lg:flex relative z-10 lg:order-2 flex-col justify-center pl-14 xl:pl-20 pr-12 xl:pr-16 py-6 overflow-hidden">
-        {/* Marketing column showcase - color lives here. Sky/cyan mesh +
-            slow-drifting orbs + faint noise grain. The form column on the
-            left stays a clean white field; this column carries the visual
-            weight. */}
-        <div className="absolute inset-0 pointer-events-none -z-10" aria-hidden>
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'radial-gradient(ellipse 90% 70% at 70% 25%, rgba(14,165,233,0.16), transparent 65%),' +
-                'radial-gradient(ellipse 80% 60% at 25% 85%, rgba(56,189,248,0.12), transparent 65%),' +
-                'radial-gradient(ellipse 60% 50% at 90% 75%, rgba(125,211,252,0.10), transparent 65%)',
-            }}
-          />
-          <div
-            className="absolute inset-0 hidden dark:block"
-            style={{
-              background:
-                'radial-gradient(ellipse 80% 60% at 70% 20%, rgba(14,165,233,0.22), transparent 60%),' +
-                'radial-gradient(ellipse 70% 60% at 30% 90%, rgba(139,92,246,0.18), transparent 60%)',
-            }}
-          />
-          <div className="absolute top-[8%] right-[8%] w-[420px] h-[420px] rounded-full bg-semantic-info/45 blur-[100px] login-orb-a" />
-          <div className="absolute bottom-[6%] left-[10%] w-[360px] h-[360px] rounded-full bg-cyan-200/40 dark:bg-violet-500/30 blur-[100px] login-orb-b" />
-          <div className="absolute top-[42%] right-[34%] w-[280px] h-[280px] rounded-full bg-white/55 dark:bg-white/0 blur-[80px] login-orb-c" />
-          <div
-            className="absolute inset-0 opacity-[0.04] dark:opacity-[0.07] mix-blend-overlay"
-            style={{
-              backgroundImage:
-                "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")",
-            }}
-          />
-        </div>
-
-        {/* Eyebrow pill */}
-        <div className="mb-5 animate-stagger-in" style={{ animationDelay: '0ms' }}>
-          <span className="inline-flex items-center gap-2 rounded-full bg-semantic-success/[0.08]/[0.1] px-3.5 py-1.5">
-            <span className="relative flex h-[6px] w-[6px]">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-semantic-success opacity-60" />
-              <span className="relative inline-flex rounded-full h-[6px] w-[6px] bg-semantic-success" />
-            </span>
-            <span className="text-2xs font-medium tracking-wider text-semantic-success">Open Source</span>
-          </span>
-        </div>
-
-        {/* Marketing headline - kept as h2 because the form panel below has the
-            authoritative h1 (visually hidden, always present in DOM). */}
-        <h2 className="text-[32px] xl:text-[36px] font-semibold text-content-primary leading-[1.08] tracking-tight animate-stagger-in" style={{ animationDelay: '60ms' }}>
-          {t('login.hero_h_a', { defaultValue: 'The' })}{' '}
-          <span className="bg-gradient-to-r from-oe-blue to-sky-500 bg-clip-text text-transparent">#1</span>{' '}
-          {t('login.hero_h_b', { defaultValue: 'open-source workspace for' })}
-          <br />
-          <span className="bg-gradient-to-r from-oe-blue to-sky-500 bg-clip-text text-transparent">
-            {t('login.hero_h_c', { defaultValue: 'construction project management' })}
-          </span>
-        </h2>
-
-        {/* Subhead */}
-        <p className="mt-5 text-[17px] text-content-secondary/70 leading-[1.65] tracking-tight max-w-[420px] animate-stagger-in" style={{ animationDelay: '120ms' }}>
-          {t('login.hero_desc', { defaultValue: 'Plan, estimate, schedule, tender - every step of a project on one professional platform.' })}
-        </p>
-
-        {/* Stats row */}
-        <div className="mt-5 flex items-center gap-5 animate-stagger-in" style={{ animationDelay: '180ms' }}>
-          {[
-            { value: '120K+', label: t('login.stat_costs', { defaultValue: 'cost items' }) },
-            { value: String(SUPPORTED_LANGUAGES.length), label: t('login.stat_langs', { defaultValue: 'languages' }) },
-            { value: '47', label: t('login.stat_regions', { defaultValue: 'countries' }) },
-            { value: '6', label: t('login.stat_cad', { defaultValue: 'CAD formats' }) },
-            { value: '180+', label: t('login.stat_modules', { defaultValue: 'modules' }) },
-            { value: '28', label: t('login.stat_sections', { defaultValue: 'sections' }) },
-          ].map((s) => (
-            <div key={s.label} className="text-center">
-              <div className="text-[22px] font-semibold text-content-primary tracking-tight">{s.value}</div>
-              <div className="text-2xs text-content-tertiary mt-0.5">{s.label}</div>
-            </div>
-          ))}
-        </div>
-
-        {/* Divider */}
-        <div className="mt-5 mb-4 h-px bg-gradient-to-r from-black/[0.06] via-black/[0.1] dark:from-white/10 dark:via-white/[0.14] to-transparent animate-stagger-in" style={{ animationDelay: '220ms' }} />
-
-        {/* Module honeycomb - proper pointy-top hex grid where every cell
-            shares an edge with its neighbours. Layout is intentionally
-            wider on the top/bottom rows (6 cells) than on the middle
-            row (5 cells) so it reads as a real, naturally-extending
-            honeycomb. Every cell is a real module - no decorative
-            placeholders. Math:
-              hex width   = 88px (left vertex to right vertex)
-              hex height  = 100px (top vertex to bottom vertex)
-              row stride  = 75px (3/4 of height - pointy-top step)
-              column step = 88px (one hex width on the same row)
-              alternating rows are offset by 44px (half a hex) - that's
-              what makes the slanted edges meet exactly. */}
-        <div className="relative mt-1 mr-auto h-[280px] w-[560px] max-w-full overflow-hidden animate-stagger-in" style={{ animationDelay: '260ms' }}>
-          {([
-            // Top row (y = -75) - 6 cells, offset by 44.
-            { x: -220, y: -76, icon: ShieldCheck,     label: t('login.mod.local',     { defaultValue: 'Local' }) },
-            { x: -132, y: -76, icon: Brain,           label: t('login.mod.ai',       { defaultValue: 'AI' }) },
-            { x:  -44, y: -76, icon: Ruler,           label: t('login.mod.takeoff',  { defaultValue: 'Takeoff' }) },
-            { x:   44, y: -76, icon: PenTool,         label: t('login.mod.cad',      { defaultValue: 'CAD' }) },
-            { x:  132, y: -76, icon: Box,             label: t('login.mod.bim',      { defaultValue: 'BIM' }) },
-            { x:  220, y: -76, icon: TrendingUp,      label: t('login.mod.cost5d',   { defaultValue: '5D' }) },
-            // Mid row (y = 0) - 5 cells aligned on the same axis.
-            { x: -176, y:  0,  icon: Database,        label: t('login.mod.costs',    { defaultValue: 'Costs' }) },
-            { x:  -88, y:  0,  icon: FileSpreadsheet, label: t('common.boq') },
-            { x:    0, y:  0,  icon: Layers,          label: t('login.mod.core',     { defaultValue: 'Workspace' }), accent: true },
-            { x:   88, y:  0,  icon: CalendarClock,   label: t('login.mod.schedule', { defaultValue: 'Schedule' }) },
-            { x:  176, y:  0,  icon: BarChart3,       label: t('login.mod.tender',   { defaultValue: 'Tendering' }) },
-            // Bottom row (y = 75) - 6 cells, offset by 44.
-            { x: -220, y:  76, icon: Zap,             label: t('login.mod.realtime', { defaultValue: 'Realtime' }) },
-            { x: -132, y:  76, icon: Boxes,           label: t('login.mod.resources',{ defaultValue: 'Resources' }) },
-            { x:  -44, y:  76, icon: ClipboardList,   label: t('login.mod.tasks',    { defaultValue: 'Tasks' }) },
-            { x:   44, y:  76, icon: FileCheck,       label: t('login.mod.validate', { defaultValue: 'Validate' }) },
-            { x:  132, y:  76, icon: FolderOpen,      label: t('login.mod.files',    { defaultValue: 'Files' }) },
-            { x:  220, y:  76, icon: Upload,          label: t('login.mod.exports',  { defaultValue: 'Exports' }) },
-          ] as const).map((cell, idx) => {
-            const isAccent = 'accent' in cell && cell.accent === true;
-            const Icon = cell.icon;
-            return (
-              // Outer wrapper handles ABSOLUTE POSITIONING only - its
-              // transform is the hex-grid offset and must never be
-              // overridden by an animation. Animations live on the inner
-              // cell so they don't fight with our positioning maths.
-              <div
-                key={idx}
-                className="absolute top-1/2 left-1/2"
-                style={{
-                  transform: `translate(calc(-50% + ${cell.x}px), calc(-50% + ${cell.y}px))`,
-                }}
-              >
-                <div
-                  className={`relative flex flex-col items-center justify-center w-[88px] animate-fade-in transition-transform duration-300 hover:scale-[1.05] ${
-                    isAccent ? 'text-white' : 'text-content-primary'
-                  }`}
-                  style={{
-                    animationDelay: `${280 + idx * 35}ms`,
-                    animationFillMode: 'both',
-                    // The height comes from the width, so the cell cannot
-                    // drift off the ratio the clip path is regular in.
-                    aspectRatio: HEX_PORTRAIT_ASPECT,
-                    clipPath: HEX_PORTRAIT_CLIP,
-                    background: isAccent
-                      ? 'linear-gradient(135deg, #0ea5e9 0%, #0284c7 65%, #0369a1 100%)'
-                      : 'linear-gradient(180deg, rgba(255,255,255,0.97), rgba(244,250,255,0.82))',
-                    boxShadow: isAccent
-                      ? '0 18px 32px -12px rgba(14,165,233,0.55), inset 0 1px 0 rgba(255,255,255,0.35)'
-                      : '0 8px 18px -8px rgba(15,23,42,0.10), inset 0 1px 0 rgba(255,255,255,0.9), inset 0 0 0 1px rgba(14,165,233,0.06)',
-                  }}
-                >
-                  <Icon
-                    size={isAccent ? 22 : 18}
-                    strokeWidth={isAccent ? 2 : 1.65}
-                    className={isAccent ? '' : 'text-oe-blue'}
-                  />
-                  <span
-                    className={`mt-[5px] text-2xs font-semibold tracking-tight ${
-                      isAccent ? 'text-white/95' : 'text-content-primary'
-                    }`}
-                  >
-                    {cell.label}
-                  </span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Value props - restored as a clean two-up grid with refined
-            typography (no boxed icon backgrounds, accent rule above each
-            title) so the marketing column lands on something concrete
-            after the honeycomb. */}
-        <div className="mt-2 flex flex-wrap items-start gap-x-5 gap-y-2 animate-stagger-in" style={{ animationDelay: '320ms' }}>
-          {[
-            { icon: ShieldCheck, title: t('login.feat_local_title', { defaultValue: 'Your data, your machine' }), desc: t('login.feat_local', { defaultValue: 'Nothing leaves your computer. Full ownership,\nzero cloud dependency.' }) },
-            { icon: Brain,       title: t('login.feat_ai_title',    { defaultValue: 'AI-assisted, human-confirmed' }), desc: t('login.feat_ai',    { defaultValue: 'Smart suggestions with confidence scores. You always have the final say.' }) },
-          ].map((feat) => {
-            const Icon = feat.icon;
-            return (
-              <div key={feat.title} className="relative pl-4 max-w-[210px]">
-                <span aria-hidden className="absolute left-0 top-1 h-[14px] w-[2px] rounded-full bg-gradient-to-b from-oe-blue to-sky-500/60" />
-                <div className="flex items-center gap-1.5">
-                  <Icon size={13} strokeWidth={1.8} className="text-oe-blue/85" />
-                  <span className="text-sm font-semibold tracking-tight text-content-primary leading-tight">
-                    {feat.title}
-                  </span>
-                </div>
-                <p className="mt-1 text-xs leading-[1.55] text-content-tertiary tracking-tight whitespace-pre-line">
-                  {feat.desc}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Footer */}
-        <div className="mt-4 space-y-1 animate-stagger-in" style={{ animationDelay: '380ms' }}>
-          <div className="flex items-center gap-2 text-2xs text-content-quaternary/70">
-            <span>ARKiS Construction</span>
-            <span className="opacity-30">&middot;</span>
-            <span>From what you have to what it can become</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Center column removed - tags moved to left panel footer */}
-
-      {/* ── Left column on lg+: logo + form (primary action). ── */}
-      <div className="oe-auth-form-col relative flex items-center justify-center p-4 sm:p-6 z-10 lg:order-1 overflow-hidden">
+      {/* ── Centered SaaS Login Column ── */}
+      <div className="oe-auth-form-col relative flex w-full items-center justify-center p-4 sm:p-6 z-10">
         {/* Form column backdrop - clean near-white field on lg+ so the
             glass card reads against a calm canvas. The decorative show
             (orbs / mesh) lives on the marketing column on the right. */}
