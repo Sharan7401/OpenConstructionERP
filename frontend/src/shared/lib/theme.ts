@@ -61,8 +61,8 @@ export function readStoredSchedule(): ThemeSchedule {
 export function readStoredThemeMode(): ThemeMode {
   try {
     const v = localStorage.getItem(THEME_KEY);
-    return isThemeMode(v) ? v : 'system';
+    return isThemeMode(v) ? v : 'light';
   } catch {
-    return 'system';
+    return 'light';
   }
 }
