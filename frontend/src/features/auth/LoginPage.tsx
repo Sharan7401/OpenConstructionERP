@@ -428,38 +428,6 @@ export function LoginPage() {
           box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.55);
         }
       `}</style>
-            0 30px 80px -24px rgba(14, 165, 233, 0.35),
-            0 12px 40px -12px rgba(0, 0, 0, 0.55),
-            0 2px 6px -2px rgba(0, 0, 0, 0.4);
-        }
-        .login-glass-pro::after {
-          content: '';
-          position: absolute;
-          inset: 0;
-          border-radius: inherit;
-          pointer-events: none;
-          background:
-            radial-gradient(120% 80% at 0% 0%, rgba(14, 165, 233, 0.05), transparent 65%);
-          mix-blend-mode: soft-light;
-        }
-        .dark .login-glass-pro::after {
-          background:
-            radial-gradient(120% 80% at 0% 0%, rgba(14, 165, 233, 0.18), transparent 60%),
-            radial-gradient(120% 80% at 100% 100%, rgba(139, 92, 246, 0.16), transparent 60%);
-          mix-blend-mode: screen;
-        }
-        @keyframes login-orb-drift-a {
-          0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-          50%      { transform: translate3d(30px, -22px, 0) scale(1.08); }
-        }
-        @keyframes login-orb-drift-b {
-          0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-          50%      { transform: translate3d(-26px, 28px, 0) scale(0.94); }
-        }
-        @keyframes login-orb-drift-c {
-          0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-          50%      { transform: translate3d(20px, 32px, 0) scale(1.05); }
-        }
       {/* Theme + Language - top right */}
       <div className="absolute top-4 right-4 z-30 flex items-center gap-2">
         <ThemeSwitch />
