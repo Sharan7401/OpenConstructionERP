@@ -27,32 +27,18 @@ const sizeMap: Record<LogoSize, string> = {
 };
 
 
-/** OpenConstructionERP mark, rendered from the unmodified brand-kit SVGs. */
-export function Logo({ size = 'md', animate = false, tone = 'auto', className }: LogoProps) {
-  const img = 'block h-full w-full select-none';
+/** ARKiS Construction architectural "A" mark. */
+export function Logo({ size = 'md', animate = false, className }: LogoProps) {
   return (
     <span
-      className={clsx(sizeMap[size], 'relative inline-block shrink-0', animate && 'animate-fade-in', className)}
+      className={clsx(sizeMap[size], 'relative inline-flex items-center justify-center shrink-0', animate && 'animate-fade-in', className)}
       data-testid="oe-logo-mark"
     >
-      {tone !== 'dark' && (
-        <img
-          src={publicAsset('/brand/erp/erp-mark-light.svg')}
-          alt=""
-          aria-hidden
-          draggable={false}
-          className={clsx(img, tone === 'auto' && 'dark:hidden')}
-        />
-      )}
-      {tone !== 'light' && (
-        <img
-          src={publicAsset('/brand/erp/erp-mark-dark.svg')}
-          alt=""
-          aria-hidden
-          draggable={false}
-          className={clsx(img, tone === 'auto' && 'hidden dark:block')}
-        />
-      )}
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className="block h-full w-full select-none" aria-hidden>
+        <polygon points="8,54 27,14 34,21 19,54" className="fill-neutral-900 dark:fill-neutral-100" />
+        <polygon points="27,44 33,34 33,54 27,54" className="fill-neutral-900 dark:fill-neutral-100" />
+        <polygon points="27,14 36,14 56,54 45,54" fill="#e03400" />
+      </svg>
     </span>
   );
 }
@@ -71,15 +57,15 @@ const textSizeMap: Record<LogoSize, string> = {
 // only applies where installed locally; otherwise the app's Inter stack is used.
 const WORDMARK_FONT = "Onest, var(--oe-font-sans)";
 
-/** "OpenConstruction" regular + "ERP" bold, as HTML text so it follows the app font stack. */
+/** "ARKiS" + "Construction" wordmark. */
 export function Wordmark({ size = 'md', className }: { size?: LogoSize; className?: string }) {
   return (
     <span
       className={clsx(textSizeMap[size], 'whitespace-nowrap leading-none text-content-primary', className)}
       style={{ fontFamily: WORDMARK_FONT }}
     >
-      <span className="font-normal">OpenConstruction</span>
-      <span className="font-semibold">ERP</span>
+      <span className="font-bold tracking-wide">ARKiS</span>{' '}
+      <span className="font-normal text-oe-blue">Construction</span>
     </span>
   );
 }
@@ -132,17 +118,17 @@ const LOCKUP = {
  * Sizes are absolute so the root font scale never inflates the brand.
  */
 export function BrandLockup({ size = 'nav', animate, className }: { size?: keyof typeof LOCKUP; animate?: boolean; className?: string }) {
-  const s = LOCKUP[size];
   return (
-    <span className={clsx('inline-flex items-center', s.gap, className)} role="img" aria-label="OpenConstructionERP" style={{ ['--oe-lockup-mark' as string]: s.mark }}>
-      <Logo animate={animate} className="!h-[var(--oe-lockup-mark)] !w-[var(--oe-lockup-mark)]" />
-      <span
-        aria-hidden
-        className="whitespace-nowrap font-medium leading-none tracking-tight text-content-primary"
-        style={{ fontFamily: WORDMARK_FONT, fontSize: s.text }}
-      >
-        OpenConstruction<span className="text-oe-blue">ERP</span>
-      </span>
+    <span className={clsx('inline-flex items-center', animate && 'animate-fade-in', className)} role="img" aria-label="ARKiS Construction">
+      <img
+        src={publicAsset('/brand/arkis-logo.png')}
+        alt="ARKiS Construction"
+        draggable={false}
+        className={clsx(
+          'w-auto object-contain select-none dark:invert dark:hue-rotate-180',
+          size === 'lg' ? 'h-10' : 'h-7',
+        )}
+      />
     </span>
   );
 }
