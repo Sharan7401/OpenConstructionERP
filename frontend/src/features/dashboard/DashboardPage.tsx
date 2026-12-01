@@ -2663,33 +2663,64 @@ function DashboardPageInner() {
 
     activity: (
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {projects && projects.length > 0 && (
-          <div className="lg:col-span-2 animate-card-in" style={{ animationDelay: '200ms' }}>
-            <Card className="h-full">
-              <CardHeader
-                title={t('dashboard.activity', { defaultValue: 'Recent Activity' })}
-                action={
+        <div className="lg:col-span-2 animate-card-in" style={{ animationDelay: '200ms' }}>
+          <Card className="h-full">
+            <CardHeader
+              title={t('dashboard.client_planning_activity', { defaultValue: 'Client-Wise Project Planning & Daily Activity' })}
+              action={
+                <div className="flex items-center gap-2">
+                  <Button variant="ghost" size="sm" onClick={() => navigate('/schedule')}>
+                    Planning
+                  </Button>
+                  <Button variant="ghost" size="sm" onClick={() => navigate('/daily-diary')}>
+                    Daily Activity
+                  </Button>
                   <Button variant="ghost" size="sm" icon={<ArrowRight size={14} />} iconPosition="right" onClick={() => setShowAllActivity((prev) => !prev)}>
                     {showAllActivity ? t('common.show_less', { defaultValue: 'Show less' }) : t('common.show_more', { defaultValue: 'Show more' })}
                   </Button>
-                }
+                </div>
+              }
+            />
+            <CardContent className="space-y-4">
+              {projects && projects.length > 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {projects.slice(0, 4).map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => navigate(`/projects/${p.id}`)}
+                      className="rounded-lg border border-border-light bg-surface-secondary/40 p-3 text-left hover:border-oe-blue/40 transition-colors"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="truncate text-sm font-semibold text-content-primary">{p.name}</span>
+                        <Badge variant="default">{p.status || 'Active'}</Badge>
+                      </div>
+                      <p className="mt-1 text-xs text-content-tertiary truncate">
+                        {p.city || p.country || 'India'} · {p.currency || 'INR'}
+                      </p>
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <div className="rounded-lg border border-dashed border-border-light p-4 text-center">
+                  <p className="text-sm font-medium text-content-primary">No client projects onboarded yet</p>
+                  <p className="mt-1 text-xs text-content-tertiary">
+                    Convert a CRM lead or create a project to track client planning, schedules, and daily site activity (DPR).
+                  </p>
+                  <div className="mt-3 flex items-center justify-center gap-2">
+                    <Button size="sm" onClick={() => navigate('/projects')}>New Project</Button>
+                    <Button variant="ghost" size="sm" onClick={() => navigate('/crm')}>Open CRM</Button>
+                  </div>
+                </div>
+              )}
+              <CrossModuleActivityFeed
+                limit={showAllActivity ? 25 : 6}
+                projectId={activeProjectId ?? undefined}
               />
-              <CardContent>
-                {/* The feed takes a `project_id` filter and carries it in
-                    its query key, so passing the selection is all it needs
-                    to stop listing every project's events beside widgets
-                    that answer for one (#412). Undefined with nothing
-                    selected, which is the workspace-wide feed it showed
-                    before. */}
-                <CrossModuleActivityFeed
-                  limit={showAllActivity ? 25 : 6}
-                  projectId={activeProjectId ?? undefined}
-                />
-              </CardContent>
-            </Card>
-          </div>
-        )}
-        <div className={`${projects && projects.length > 0 ? 'lg:col-start-3' : ''} animate-card-in`} style={{ animationDelay: '220ms' }}>
+            </CardContent>
+          </Card>
+        </div>
+        <div className="lg:col-start-3 animate-card-in" style={{ animationDelay: '220ms' }}>
           <Card className="h-full">
             <CardHeader title={t('dashboard.system_status')} />
             <CardContent>
@@ -2716,22 +2747,13 @@ function DashboardPageInner() {
     inspections_quality: <InspectionsQualityCard />,
     punch_quality: <PunchListQualityCard />,
     guarantees_summary: <GuaranteesSummaryCard />,
-    carbon_budget: <CarbonBudgetCard />,
+    carbon_budget: null,
     on_site_now: <OnSiteNowCard />,
     wip_summary: <WipSummaryCard />,
-    fleet_utilisation: <FleetUtilisationCard />,
-    sensor_alerts: <SensorAlertsCard />,
-
-    // Never in WIDGET_NULL_FALLBACK: unlike the delivery cards above, this one
-    // always resolves to something. A deployment with no pack applied is the
-    // case it most needs to speak up in, so a self-hiding version would go
-    // silent exactly where it is needed.
-    regional_pack: <RegionalPackCard />,
-    watch_share: (
-      <Suspense fallback={null}>
-        <PromoVideos />
-      </Suspense>
-    ),
+    fleet_utilisation: null,
+    sensor_alerts: null,
+    regional_pack: null,
+    watch_share: null,
     // Same rule: never in WIDGET_NULL_FALLBACK. It waits for the pack answer
     // so the market it leads with is decided once, and the grid's skeleton
     // stands in meanwhile rather than a card that flips.
