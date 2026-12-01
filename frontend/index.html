@@ -190,7 +190,7 @@
             var h = new Date().getHours();
             dark = from === to ? false : from < to ? h >= from && h < to : h >= from || h < to;
           } else {
-            dark = theme === 'dark' || (theme !== 'light' && window.matchMedia &&
+            dark = theme === 'dark' || (theme === 'system' && window.matchMedia &&
               window.matchMedia('(prefers-color-scheme: dark)').matches);
           }
           if (dark) root.classList.add('dark');

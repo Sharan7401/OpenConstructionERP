@@ -590,8 +590,16 @@ class ModuleLoader:
         Reads persisted module states to skip disabled non-core modules.
         """
         from app.core.module_state import load_module_states
+        from app.core.scope_flags import is_scope_disabled
 
         self.discover()
+
+        # Apply RDash product scope feature flags (Phase 3)
+        for name, manifest in self._manifests.items():
+            if is_scope_disabled(name):
+                manifest.enabled = False
+                self._disabled.add(name)
+                logger.info("Module %s disabled by RDash product scope flag", name)
 
         # Apply persisted states: mark non-core modules as disabled
         states = load_module_states()

@@ -126,11 +126,9 @@ export function CustomBranding({ iconified }: CustomBrandingProps) {
     }
     return (
       <a
-        href="https://openconstructionerp.com/?utm_source=app"
-        target="_blank"
-        rel="noopener noreferrer"
+        href="/"
         className="hover:opacity-80 transition-opacity"
-        title="OpenConstructionERP"
+        title="ARKiS Construction"
       >
         <Logo size="md" className="!h-[24px] !w-[24px]" />
       </a>
@@ -207,13 +205,10 @@ export function CustomBranding({ iconified }: CustomBrandingProps) {
             </button>
           ) : (
             <a
-              href="https://openconstructionerp.com/?utm_source=app"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/"
               className="ms-2 flex w-fit items-center py-2 hover:opacity-80 transition-opacity"
-              title="OpenConstructionERP"
+              title="ARKiS Construction"
             >
-              {/* 24 px mark + one-word name; ms-2 puts the mark on the nav icon column. */}
               <BrandLockup size="nav" />
             </a>
           )}

@@ -65,7 +65,7 @@ function applyTheme(resolved: 'light' | 'dark'): void {
 }
 
 export const useThemeStore = create<ThemeState>((set, get) => ({
-  theme: 'system',
+  theme: 'light',
   resolved: 'light',
   schedule: readStoredSchedule(),
 
