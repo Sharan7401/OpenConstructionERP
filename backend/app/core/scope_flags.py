@@ -58,11 +58,10 @@ RDASH_DISABLED_MODULES: frozenset[str] = frozenset(
         "oe_module_builder",
         "oe_voice",
         "oe_service",
-        # Regional packs (disabled in focused SaaS scope)
+        # Regional packs (keep India pack enabled; disable non-India packs)
         "oe_asia_pac_pack",
         "oe_china_pack",
         "oe_dach_pack",
-        "oe_india_pack",
         "oe_latam_pack",
         "oe_mexico_pack",
         "oe_middle_east_pack",
