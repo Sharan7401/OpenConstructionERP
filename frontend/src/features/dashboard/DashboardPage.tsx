@@ -2491,7 +2491,7 @@ function DashboardPageInner() {
   }));
 
   const widgetNodes: Record<string, ReactNode> = {
-    cases_learn: <DashboardCasesCard />,
+    cases_learn: null,
     continue_work: lastBoq ? (
       <button
         type="button"
@@ -2737,33 +2737,7 @@ function DashboardPageInner() {
     // stands in meanwhile rather than a card that flips.
     // Wrapped in a collapsible shell with localStorage persistence so users
     // can fold the card when it takes too much vertical space on the dashboard.
-    cases_market: (
-      <div className="rounded-xl border border-border-light bg-surface-primary/70 overflow-hidden">
-        <button
-          type="button"
-          onClick={() => {
-            setMarketCasesExpanded((prev) => {
-              const next = !prev;
-              try {
-                localStorage.setItem('oe_dashboard_cases_collapsed', next ? 'false' : 'true');
-              } catch { /* storage unavailable */ }
-              return next;
-            });
-          }}
-          className="flex w-full items-center gap-2 px-4 py-3 text-left hover:bg-surface-secondary/50 transition-colors"
-        >
-          <MapPin size={16} className="text-oe-blue shrink-0" />
-          <span className="text-sm font-semibold text-content-primary">
-            {t('dashboard.market_cases.title', { defaultValue: 'Cases for your market' })}
-          </span>
-          <ChevronDown
-            size={16}
-            className={`ml-auto text-content-tertiary transition-transform duration-200 ${marketCasesExpanded ? '' : '-rotate-90'}`}
-          />
-        </button>
-        {marketCasesExpanded && <DashboardMarketCasesCard />}
-      </div>
-    ),
+    cases_market: null,
 
     weather_site: <WeatherSiteWidget projects={projects} />,
     labour_cost: <LabourCostWidget />,
@@ -2900,42 +2874,10 @@ function DashboardPageInner() {
 
       {/* ─── 2. Hero · row B - thin meta-strip ───────────────────────── */}
       <div className="flex items-center flex-wrap gap-x-4 gap-y-2 animate-stagger-in" style={{ animationDelay: '140ms' }}>
-        {/* DDC attribution - slim inline link with tiny logo */}
-        <a
-          href="https://datadrivenconstruction.io/?utm_source=erp"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group/ddc inline-flex items-center gap-1.5 text-2xs text-content-tertiary hover:text-content-secondary transition-colors"
-        >
-          <img
-            src={publicAsset('/brand/ddc-logo.webp')}
-            alt="DataDrivenConstruction"
-            className="h-3.5 w-auto opacity-60 group-hover/ddc:opacity-100 transition-opacity"
-          />
-          <span className="hidden sm:inline">
-            {t('dashboard.developed_by_short', { defaultValue: 'by DataDrivenConstruction' })}
-          </span>
-        </a>
-
+        <span className="text-xs font-medium text-content-secondary">
+          ARKiS Construction · INR (₹)
+        </span>
         <span aria-hidden className="h-3 w-px bg-border-light" />
-
-        {/* Open-source pill - slimmer (was a heavy gradient card) */}
-        <a
-          href="https://github.com/datadrivenconstruction/OpenConstructionERP"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group/oss inline-flex items-center gap-2 text-xs font-medium text-content-secondary hover:text-content-primary transition-colors"
-        >
-          <span className="relative flex h-2 w-2 shrink-0">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-semantic-success opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-semantic-success" />
-          </span>
-          <span>{t('dashboard.open_source_badge', { defaultValue: 'Open-source construction ERP' })}</span>
-          <ExternalLink size={12} className="text-content-quaternary group-hover/oss:text-oe-blue transition-colors" />
-        </a>
-
-        <span aria-hidden className="h-3 w-px bg-border-light" />
-
         {/* System status pills */}
         <SystemStatusSummary
           projects={projects}
