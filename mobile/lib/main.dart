@@ -47,7 +47,7 @@ class ArkisShellPage extends StatefulWidget {
 
 class _ArkisShellPageState extends State<ArkisShellPage> {
   static const String _defaultBaseUrl =
-      'https://performer-temp-connecticut-maternity.trycloudflare.com';
+      'https://laboratories-vanilla-epa-miller.trycloudflare.com';
 
   final List<({String label, String path, IconData icon})> _tabs = const [
     (label: 'Dashboard', path: '/', icon: Icons.dashboard_outlined),
