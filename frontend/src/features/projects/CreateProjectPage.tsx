@@ -70,68 +70,18 @@ export interface OptionGroup {
 
 const REGION_GROUPS: OptionGroup[] = [
   {
-    group: 'Europe',
+    group: 'India',
     options: [
-      { value: 'DACH', label: 'DACH (Germany, Austria, Switzerland)' },
-      { value: 'UK', label: 'United Kingdom', iso: 'GB' },
-      { value: 'Ireland', label: 'Ireland', iso: 'IE' },
-      { value: 'Nordics', label: 'Nordics (Sweden, Norway, Denmark, Finland)' },
-      { value: 'France', label: 'France', iso: 'FR' },
-      { value: 'Spain', label: 'Spain', iso: 'ES' },
-      { value: 'Italy', label: 'Italy', iso: 'IT' },
-      { value: 'Netherlands', label: 'Netherlands', iso: 'NL' },
-      { value: 'Poland', label: 'Poland', iso: 'PL' },
-      { value: 'Czech', label: 'Czech Republic', iso: 'CZ' },
-      { value: 'Croatia', label: 'Croatia', iso: 'HR' },
-      { value: 'HU', label: 'Hungary', iso: 'HU' },
-      { value: 'UA', label: 'Ukraine', iso: 'UA' },
-      { value: 'Turkey', label: 'Turkey', iso: 'TR' },
-      { value: 'Russia', label: 'Russia', iso: 'RU' },
-    ],
-  },
-  {
-    group: 'Americas',
-    options: [
-      { value: 'US', label: 'United States', iso: 'US' },
-      { value: 'Canada', label: 'Canada', iso: 'CA' },
-      { value: 'Brazil', label: 'Brazil', iso: 'BR' },
-      { value: 'Mexico', label: 'Mexico', iso: 'MX' },
-      { value: 'LatinAmerica', label: 'Latin America (Other)' },
-    ],
-  },
-  {
-    group: 'Asia & Middle East',
-    options: [
-      { value: 'China', label: 'China', iso: 'CN' },
-      { value: 'Japan', label: 'Japan', iso: 'JP' },
-      { value: 'Korea', label: 'South Korea', iso: 'KR' },
-      { value: 'India', label: 'India', iso: 'IN' },
-      { value: 'SoutheastAsia', label: 'Southeast Asia' },
-      { value: 'MiddleEast', label: 'Middle East (General)' },
-      { value: 'GulfStates', label: 'Gulf States (UAE, Saudi Arabia, Qatar)' },
-    ],
-  },
-  {
-    group: 'Africa',
-    options: [
-      { value: 'NorthAfrica', label: 'North Africa' },
-      { value: 'SouthAfrica', label: 'South Africa', iso: 'ZA' },
-      { value: 'EastAfrica', label: 'East Africa' },
-      { value: 'WestAfrica', label: 'West Africa' },
-    ],
-  },
-  {
-    group: 'Oceania',
-    options: [
-      { value: 'Australia', label: 'Australia', iso: 'AU' },
-      { value: 'NewZealand', label: 'New Zealand', iso: 'NZ' },
-    ],
-  },
-  {
-    group: 'Other',
-    options: [
-      { value: 'INTL', label: 'International / Multi-region' },
-      { value: '__custom__', label: 'Custom...' },
+      { value: 'India', label: 'India (All States & UTs)', iso: 'IN' },
+      { value: 'IN_MUMBAI', label: 'Mumbai / Maharashtra', iso: 'IN' },
+      { value: 'IN_DELHI_NCR', label: 'Delhi NCR', iso: 'IN' },
+      { value: 'IN_BENGALURU', label: 'Bengaluru / Karnataka', iso: 'IN' },
+      { value: 'IN_HYDERABAD', label: 'Hyderabad / Telangana', iso: 'IN' },
+      { value: 'IN_CHENNAI', label: 'Chennai / Tamil Nadu', iso: 'IN' },
+      { value: 'IN_PUNE', label: 'Pune / Maharashtra', iso: 'IN' },
+      { value: 'IN_AHMEDABAD', label: 'Ahmedabad / Gujarat', iso: 'IN' },
+      { value: 'IN_KOLKATA', label: 'Kolkata / West Bengal', iso: 'IN' },
+      { value: '__custom__', label: 'Custom Indian City / State...' },
     ],
   },
 ];
@@ -141,24 +91,15 @@ const REGION_GROUPS: OptionGroup[] = [
 // — an unknown region simply contributes 0 to the region axis, which
 // is a graceful no-op, not an error).
 const REGION_TO_PACK: Record<string, string> = {
-  DACH: 'dach',
-  UK: 'uk',
-  US: 'us',
-  Canada: 'us',
-  Russia: 'russia_cis',
-  Brazil: 'latam',
-  Mexico: 'latam',
-  LatinAmerica: 'latam',
-  MiddleEast: 'mena',
-  GulfStates: 'mena',
-  NorthAfrica: 'mena',
-  China: 'asia_pacific',
-  Japan: 'asia_pacific',
-  Korea: 'asia_pacific',
-  SoutheastAsia: 'asia_pacific',
-  Australia: 'asia_pacific',
-  NewZealand: 'asia_pacific',
   India: 'india',
+  IN_MUMBAI: 'india',
+  IN_DELHI_NCR: 'india',
+  IN_BENGALURU: 'india',
+  IN_HYDERABAD: 'india',
+  IN_CHENNAI: 'india',
+  IN_PUNE: 'india',
+  IN_AHMEDABAD: 'india',
+  IN_KOLKATA: 'india',
 };
 
 // ── Classification Standards ──────────────────────────────────────────────
@@ -190,141 +131,23 @@ const REGION_TO_PACK: Record<string, string> = {
 // asymmetry it was justified with does not exist.
 const STANDARD_GROUPS: OptionGroup[] = [
   {
-    group: 'Common Standards',
+    group: 'Indian Standards',
     options: [
-      { value: 'din276', label: 'DIN 276 (Germany / DACH)' },
-      { value: 'nrm', label: 'NRM 1/2 (United Kingdom)' },
-      { value: 'masterformat', label: 'MasterFormat (US / Canada)' },
-      { value: 'gb50500', label: 'GB/T (China)' },
-      { value: 'tetelrend', label: 'Tételrend (Hungary)' },
+      { value: 'cpwd', label: 'CPWD DSR / PAR (India)' },
+      { value: 'is_1200', label: 'IS 1200 Method of Measurement (India)' },
+      { value: '__custom__', label: 'Custom...' },
     ],
-  },
-  {
-    // The rest of what the backend resolves. These were reachable server-side
-    // and unreachable from here, so an estimator in Russia, Spain, France,
-    // Italy, Brazil, Japan, Korea or Turkey could not name their own
-    // standard on a project. The list is hand-written because the picker needs
-    // a country beside the name and the registry has no opinion about wording.
-    // Because it is hand-written, the country beside the name can drift from
-    // the country the registry maps, and did: VOCI read "(Austria)" here while
-    // COUNTRY_TO_STANDARD has only ever resolved it for IT. Austria resolves to
-    // din276, which this list already offers under "Germany / DACH", so an
-    // Austrian was being handed the Italian standard under their own country's
-    // name while their real entry sat two rows up. Checked once across all
-    // thirteen country-bearing options: VOCI was the only one whose country
-    // disagreed with the registry.
-    group: 'National Standards',
-    options: [
-      { value: 'gesn', label: 'GESN / FER (Russia, CIS)' },
-      { value: 'bc3', label: 'BC3 (Spain)' },
-      { value: 'dpgf', label: 'DPGF (France, Senegal, Ivory Coast, Cameroon)' },
-      { value: 'untec', label: 'UNTEC' },
-      { value: 'voci', label: 'VOCI (Italy)' },
-      { value: 'sinapi', label: 'SINAPI (Brazil)' },
-      { value: 'sekisan', label: 'Sekisan (Japan)' },
-      { value: 'kbim', label: 'KBIM (South Korea)' },
-      { value: 'birimfiyat', label: 'Birim Fiyat (Turkey)' },
-      { value: 'nlsfb', label: 'NL/SfB (Netherlands)' },
-      { value: 'knr', label: 'KNR / KNNR (Poland)' },
-      { value: 'hksmm4', label: 'HKSMM4 (Hong Kong)' },
-    ],
-  },
-  {
-    group: 'Other',
-    options: [{ value: '__custom__', label: 'Custom...' }],
   },
 ];
 
-// ── Currencies (all major construction market currencies) ─────────────────
+// ── Currencies (India INR) ───────────────────────────────────────────────
 
 export const CURRENCY_GROUPS: OptionGroup[] = [
   {
-    group: 'Europe',
+    group: 'India',
     options: [
-      { value: 'EUR', label: 'EUR (€) - Euro' },
-      { value: 'GBP', label: 'GBP (£) - British Pound' },
-      { value: 'CHF', label: 'CHF (Fr.) - Swiss Franc' },
-      { value: 'SEK', label: 'SEK (kr) - Swedish Krona' },
-      { value: 'NOK', label: 'NOK (kr) - Norwegian Krone' },
-      { value: 'DKK', label: 'DKK (kr) - Danish Krone' },
-      { value: 'PLN', label: 'PLN (zł) - Polish Zloty' },
-      { value: 'CZK', label: 'CZK (Kč) - Czech Koruna' },
-      { value: 'TRY', label: 'TRY (₺) - Turkish Lira' },
-      { value: 'RUB', label: 'RUB (₽) - Russian Ruble' },
-      { value: 'UAH', label: 'UAH (₴) - Ukrainian Hryvnia' },
-      { value: 'HUF', label: 'HUF (Ft) - Hungarian Forint' },
-      { value: 'RON', label: 'RON (lei) - Romanian Leu' },
-      { value: 'ISK', label: 'ISK (kr) - Icelandic Krona' },
-    ],
-  },
-  {
-    group: 'Americas',
-    options: [
-      { value: 'USD', label: 'USD ($) - US Dollar' },
-      { value: 'CAD', label: 'CAD (C$) - Canadian Dollar' },
-      { value: 'BRL', label: 'BRL (R$) - Brazilian Real' },
-      { value: 'MXN', label: 'MXN (Mex$) - Mexican Peso' },
-      { value: 'ARS', label: 'ARS (AR$) - Argentine Peso' },
-      { value: 'CLP', label: 'CLP (CL$) - Chilean Peso' },
-      { value: 'PEN', label: 'PEN (S/) - Peruvian Sol' },
-      { value: 'COP', label: 'COP (COL$) - Colombian Peso' },
-    ],
-  },
-  {
-    group: 'Asia & Middle East',
-    options: [
-      { value: 'CNY', label: 'CNY (¥) - Chinese Yuan' },
-      { value: 'JPY', label: 'JPY (¥) - Japanese Yen' },
-      { value: 'KRW', label: 'KRW (₩) - South Korean Won' },
       { value: 'INR', label: 'INR (₹) - Indian Rupee' },
-      { value: 'AED', label: 'AED (د.إ) - UAE Dirham' },
-      { value: 'SAR', label: 'SAR (﷼) - Saudi Riyal' },
-      { value: 'QAR', label: 'QAR (﷼) - Qatari Riyal' },
-      { value: 'BHD', label: 'BHD (BD) - Bahraini Dinar' },
-      { value: 'KWD', label: 'KWD (د.ك) - Kuwaiti Dinar' },
-      { value: 'OMR', label: 'OMR (ر.ع.) - Omani Rial' },
-      { value: 'SGD', label: 'SGD (S$) - Singapore Dollar' },
-      { value: 'MYR', label: 'MYR (RM) - Malaysian Ringgit' },
-      { value: 'THB', label: 'THB (฿) - Thai Baht' },
-      { value: 'IDR', label: 'IDR (Rp) - Indonesian Rupiah' },
-      { value: 'PHP', label: 'PHP (₱) - Philippine Peso' },
-      { value: 'VND', label: 'VND (₫) - Vietnamese Dong' },
-      { value: 'HKD', label: 'HKD (HK$) - Hong Kong Dollar' },
-      { value: 'TWD', label: 'TWD (NT$) - Taiwan Dollar' },
-      { value: 'ILS', label: 'ILS (₪) - Israeli Shekel' },
-      { value: 'JOD', label: 'JOD (JD) - Jordanian Dinar' },
-      { value: 'LBP', label: 'LBP (ل.ل) - Lebanese Pound' },
-      { value: 'PKR', label: 'PKR (₨) - Pakistani Rupee' },
-      { value: 'BDT', label: 'BDT (৳) - Bangladeshi Taka' },
-      { value: 'LKR', label: 'LKR (Rs) - Sri Lankan Rupee' },
     ],
-  },
-  {
-    group: 'Africa',
-    options: [
-      { value: 'ZAR', label: 'ZAR (R) - South African Rand' },
-      { value: 'EGP', label: 'EGP (E£) - Egyptian Pound' },
-      { value: 'NGN', label: 'NGN (₦) - Nigerian Naira' },
-      { value: 'KES', label: 'KES (KSh) - Kenyan Shilling' },
-      { value: 'MAD', label: 'MAD (د.م.) - Moroccan Dirham' },
-      { value: 'TND', label: 'TND (DT) - Tunisian Dinar' },
-      { value: 'GHS', label: 'GHS (GH₵) - Ghanaian Cedi' },
-      { value: 'TZS', label: 'TZS (TSh) - Tanzanian Shilling' },
-      { value: 'UGX', label: 'UGX (USh) - Ugandan Shilling' },
-      { value: 'ETB', label: 'ETB (Br) - Ethiopian Birr' },
-    ],
-  },
-  {
-    group: 'Oceania',
-    options: [
-      { value: 'AUD', label: 'AUD (A$) - Australian Dollar' },
-      { value: 'NZD', label: 'NZD (NZ$) - New Zealand Dollar' },
-      { value: 'FJD', label: 'FJD (FJ$) - Fijian Dollar' },
-    ],
-  },
-  {
-    group: 'Other',
-    options: [{ value: '__custom__', label: 'Custom...' }],
   },
 ];
 
@@ -451,9 +274,9 @@ export function projectCoreForm(
     return {
       name: '',
       description: '',
-      region: '',
-      classification_standard: '',
-      currency: defaultCurrency,
+      region: 'India',
+      classification_standard: 'cpwd',
+      currency: defaultCurrency || 'INR',
       locale: 'en',
     };
   }

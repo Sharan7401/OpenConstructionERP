@@ -86,27 +86,16 @@ export class PriceListError extends Error {
 
 /** The region prefixes the ministry assigns, with the region each names. */
 export const PRICE_LIST_REGIONS: readonly { code: string; name: string }[] = [
-  { code: 'ABR', name: 'Abruzzo' },
-  { code: 'BAS', name: 'Basilicata' },
-  { code: 'CAL', name: 'Calabria' },
-  { code: 'CAM', name: 'Campania' },
-  { code: 'EMR', name: 'Emilia-Romagna' },
-  { code: 'FVG', name: 'Friuli Venezia Giulia' },
-  { code: 'LAZ', name: 'Lazio' },
-  { code: 'LIG', name: 'Liguria' },
-  { code: 'LOM', name: 'Lombardia' },
-  { code: 'MAR', name: 'Marche' },
-  { code: 'MOL', name: 'Molise' },
-  { code: 'PIE', name: 'Piemonte' },
-  { code: 'PUG', name: 'Puglia' },
-  { code: 'SAR', name: 'Sardegna' },
-  { code: 'SIC', name: 'Sicilia' },
-  { code: 'TOS', name: 'Toscana' },
-  { code: 'UMB', name: 'Umbria' },
-  { code: 'VDA', name: "Valle d'Aosta" },
-  { code: 'VEN', name: 'Veneto' },
-  { code: 'TRE', name: 'Provincia autonoma di Trento' },
-  { code: 'BOL', name: 'Provincia autonoma di Bolzano' },
+  { code: 'MH', name: 'Maharashtra (PWD / DSR)' },
+  { code: 'DL', name: 'Delhi NCR (CPWD)' },
+  { code: 'KA', name: 'Karnataka (KPWD / Bengaluru)' },
+  { code: 'TS', name: 'Telangana (TSSR / Hyderabad)' },
+  { code: 'TN', name: 'Tamil Nadu (TNPWD / Chennai)' },
+  { code: 'GJ', name: 'Gujarat (R&B / Ahmedabad)' },
+  { code: 'WB', name: 'West Bengal (WBPWD / Kolkata)' },
+  { code: 'UP', name: 'Uttar Pradesh (UPPWD)' },
+  { code: 'RJ', name: 'Rajasthan (PWD)' },
+  { code: 'KL', name: 'Kerala (KPWD)' },
 ];
 
 function authHeaders(): Record<string, string> {

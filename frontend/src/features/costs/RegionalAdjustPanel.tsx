@@ -19,14 +19,14 @@ import { fmtPercent, fmtFixed } from '@/shared/lib/formatters';
 /** Seed regions populated by ``app.scripts.seed_regional_indices``.  Match
  *  the seed pipeline so the picker never points at an empty region. */
 const SEED_REGIONS: Array<{ code: string; label: string; currency: string }> = [
-  { code: 'DE_BERLIN', label: 'Berlin', currency: 'EUR' },
-  { code: 'DE_MUNICH', label: 'Munich', currency: 'EUR' },
-  { code: 'UK_LONDON', label: 'London', currency: 'GBP' },
-  { code: 'UK_MANCHESTER', label: 'Manchester', currency: 'GBP' },
-  { code: 'US_NYC', label: 'New York', currency: 'USD' },
-  { code: 'US_LA', label: 'Los Angeles', currency: 'USD' },
-  { code: 'FR_PARIS', label: 'Paris', currency: 'EUR' },
-  { code: 'ES_MADRID', label: 'Madrid', currency: 'EUR' },
+  { code: 'IN_MUMBAI', label: 'Mumbai (MMR)', currency: 'INR' },
+  { code: 'IN_DELHI_NCR', label: 'Delhi NCR', currency: 'INR' },
+  { code: 'IN_BENGALURU', label: 'Bengaluru', currency: 'INR' },
+  { code: 'IN_HYDERABAD', label: 'Hyderabad', currency: 'INR' },
+  { code: 'IN_CHENNAI', label: 'Chennai', currency: 'INR' },
+  { code: 'IN_PUNE', label: 'Pune', currency: 'INR' },
+  { code: 'IN_AHMEDABAD', label: 'Ahmedabad', currency: 'INR' },
+  { code: 'IN_KOLKATA', label: 'Kolkata', currency: 'INR' },
 ];
 
 const CATEGORIES: Array<{ key: string; label: string }> = [

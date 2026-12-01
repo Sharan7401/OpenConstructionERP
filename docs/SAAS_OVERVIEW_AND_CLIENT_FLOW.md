@@ -58,3 +58,19 @@ Lead (CRM) → Quotation → Client Approval (Client Portal) → Project Created
 | **2. Project Kickoff** | **Projects**, **Planning & Schedule**, **Designs & Documents**, **Tasks & Approvals** | Set budget (`INR ₹`) & milestones → upload WBS/Gantt schedule → upload & approve initial drawings → assign team & approval rules. |
 | **3. Active Execution** | **DPR / Progress**, **Site Survey**, **Procurement**, **Materials**, **Finance** | Daily site logs & photos → PR/PO/GRN material flow → installed work measurements → RA bills & client-wise progress tracking. |
 | **4. Client Closure & Handover** | **Snag Management**, **Change Orders**, **Finance (Final Bill)**, **Closeout** | Resolve & verify all snags with photo evidence → approve final change orders → settle final bill & retention → deliver handover dossier in Client Portal. |
+
+
+## Construction Company End-to-End Workflow Mapping (India)
+
+Every stage of an Indian residential/commercial turnkey construction company's lifecycle maps directly to ARKiS Construction modules and the **ARKiS Client** mobile app:
+
+| Business Stage | What Happens in Practice | ARKiS Module(s) | Client App Visibility |
+| :--- | :--- | :--- | :--- |
+| **1. Lead & Sq-Ft Rate Estimation** | Capture client inquiry, plot size / built-up area (sq ft), package tier, and initial sq-ft rate calculation. | `CRM / Leads`, `BOQ & Rate Analysis`, `Estimation` | — (Internal until proposal) |
+| **2. 2D Design, Ideation & Iterations** | Record client requirements, upload 2D floor plans/elevations, track revision rounds & client feedback. | `Documents & Drawings`, `Design Review / Submittals` | **Planning & Approvals** tabs |
+| **3. BOQ, Quotation & Agreement** | Generate detailed item-wise BOQ (CPWD/IS 1200 or custom), commercial quotation PDF, and signed construction agreement. | `BOQ`, `Offers / Quotations`, `Contracts & Agreements`, `Doc Templates` | **Approvals** & **Overview** |
+| **4. Milestone-Based Payment Schedule** | Define stage-wise payment milestones (e.g., Advance, Plinth, Slab, Brickwork, Plastering, Handover) and GST-compliant tax invoices (`INR ₹`). | `Contracts (Payment Schedule)`, `Finance & GST Billing`, `India Pack (GST 5%/12%/18%/28%)` | **Invoices** tab |
+| **5. Daily Site Activity & Labour Tracking** | Site engineers/admin log daily DPR: who is working on site, contractor headcount, tasks completed, site photos, and blockers. | `Daily Diary (DPR)`, `Field Time`, `Site Ops` | **Daily Activity** tab (live read-only feed) |
+| **6. Internal Company Tasks** | Assign internal engineering, procurement, accounts, and site supervision tasks with due dates. | `Tasks & Action Items`, `Schedules / Gantt` | — (Internal team only) |
+| **7. Purchases, GST & Sub-Tenders** | Raise material POs, track vendor GST invoices, float sub-tenders to subcontractors, and compare bids/RA bills. | `Procurement & POs`, `Tendering & Subcontractors`, `Finance & GST` | — (Internal cost control) |
+| **8. PDF Exports & Handover** | Export branded ARKiS PDFs for quotations, agreements, BOQs, DPRs, and GST invoices. | `Reporting & PDF Export`, `Closeout` | Downloadable from **Portal** |
